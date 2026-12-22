@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7fb; --card: #ffffff; --ink: #1d2238; --soft: #545c7c; --line: #dfe3ef;
+  --brand: #2b44bd; --tint: #eaeefe; --in: #12783a; --out: #b42318; --todo: #fff1c9; --todo-ink: #6b4500;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171a; --card: #1e2327; --ink: #eef2f4; --soft: #a9b3bc; --line: #363e45;
+    --brand: #a9b8ff; --tint: #262d45; --in: #6fdc97; --out: #ff9a90; --todo: #453710; --todo-ink: #ffe09a;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 17px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  overflow-wrap: break-word;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--brand); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+
+/* ऊपर की पट्टी: नाम और भाषा का लिंक */
+.top { background: var(--card); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 20px; }
+.top a { display: inline-block; padding: 12px 0; }
+.top a.name { font-weight: 700; font-size: 19px; text-decoration: none; color: var(--ink); }
+
+main { padding: 32px 0 48px; }
+h1 { font-size: 30px; line-height: 1.35; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 21px; line-height: 1.45; margin: 40px 0 8px; text-wrap: balance; }
+p, ul, ol { margin: 0 0 14px; }
+ul, ol { padding-left: 24px; }
+li { margin-bottom: 6px; }
+.lead { font-size: 19px; color: var(--soft); }
+.meta { color: var(--soft); font-size: 16px; }
+
+/* होमपेज का नमूना हिसाब */
+.ledger { width: 100%; margin: 28px 0 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.ledger caption { text-align: left; padding: 0 0 8px; color: var(--soft); font-size: 16px; }
+.ledger th, .ledger td { padding: 12px 16px; text-align: left; font-weight: 400; }
+.ledger tr + tr th, .ledger tr + tr td { border-top: 1px solid var(--line); }
+.ledger td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ledger .in { color: var(--in); }
+.ledger .out { color: var(--out); }
+.ledger tfoot th, .ledger tfoot td { font-weight: 700; background: var(--tint); }
+
+dl { margin: 0 0 14px; border-top: 1px solid var(--line); }
+dl > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+dt { font-weight: 700; }
+dd { margin: 2px 0 0; }
+
+/* ज़रूरी बातें */
+.key { background: var(--tint); border-radius: 12px; padding: 16px 20px; margin: 20px 0; }
+.key ul, .key p:last-child { margin-bottom: 0; }
+.key h2 { margin-top: 0; }
+blockquote { margin: 0 0 14px; padding: 12px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+
+/* जो जानकारी अभी भरनी है */
+mark { background: var(--todo); color: var(--todo-ink); padding: 1px 6px; border-radius: 4px; }
+
+footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--soft); font-size: 16px; }
+footer nav a { display: inline-block; padding: 8px 18px 8px 0; }
+
+@media (min-width: 620px) {
+  dl > div { display: grid; grid-template-columns: 200px 1fr; gap: 20px; }
+  dd { margin: 0; }
+  h1 { font-size: 36px; }
+}
